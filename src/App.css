@@ -1,0 +1,336 @@
+/* ===== NAVBAR BASE ===== */
+/* ===== NAVBAR BASE ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background: rgba(10, 15, 35, 0.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+
+  animation: slideDown 0.8s ease;
+}
+
+/* ===== NAVBAR ENTRY ===== */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== LOGO ===== */
+.logo-container {
+  position: relative;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  z-index: 2;
+  position: relative;
+  transition: 0.4s ease;
+}
+
+/* Glow effect */
+.logo-container::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  background: linear-gradient(45deg, #00f0ff, #ff00ff, #00ff9f);
+  filter: blur(25px);
+  opacity: 0.6;
+  border-radius: 50%;
+  animation: rotateGlow 8s linear infinite;
+}
+
+.logo:hover {
+  transform: scale(1.2) rotate(8deg);
+}
+
+@keyframes rotateGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== NAV LINKS ===== */
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+/* Link Style */
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 500;
+  color: #cbd5f5;
+  transition: 0.3s;
+}
+
+/* Hover Glow */
+.nav-links a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #00f0ff;
+}
+
+/* Animated underline */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #00f0ff, #ff00ff);
+  transform: translateX(-50%);
+  transition: 0.4s;
+  border-radius: 10px;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ===== RIGHT SIDE ===== */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ===== LOGIN BUTTON (PREMIUM) ===== */
+.login-btn {
+  padding: 10px 26px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #00f0ff, #7c3aed);
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  box-shadow: 0 0 20px rgba(0,240,255,0.4);
+  transition: 0.3s ease;
+}
+
+/* Hover */
+.login-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 0 30px rgba(0,240,255,0.8);
+}
+
+/* Click */
+.login-btn:active {
+  transform: scale(0.95);
+}
+
+/* ===== MOBILE MENU BUTTON ===== */
+.mobile-menu-btn {
+  display: none;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.mobile-menu-btn:hover {
+  transform: scale(1.2);
+  color: #00f0ff;
+}
+
+/* =============================== */
+/* 📱 MOBILE DESIGN */
+/* =============================== */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    padding: 12px 20px;
+  }
+
+  /* Hide desktop links */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 75px;
+    right: 20px;
+
+    background: rgba(15, 20, 40, 0.95);
+    backdrop-filter: blur(20px);
+
+    padding: 20px;
+    border-radius: 15px;
+    width: 220px;
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+
+    animation: fadeIn 0.3s ease;
+  }
+
+  /* Show when active */
+  .nav-links.active {
+    display: flex;
+  }
+
+  /* Links mobile */
+  .nav-links a {
+    padding: 10px 0;
+    font-size: 16px;
+  }
+
+  /* Mobile button visible */
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  /* Smaller logo */
+  .logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  /* Button adjust */
+  .login-btn {
+    padding: 6px 16px;
+    font-size: 13px;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/*LOGIN FORMS CSS*/
+/* From Uiverse.io by Praashoo7 */ 
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 2em;
+  padding-right: 2em;
+  padding-bottom: 0.4em;
+  background-color: #171717;
+  border-radius: 25px;
+  transition: .4s ease-in-out;
+}
+
+.form:hover {
+  transform: scale(1.05);
+  border: 1px solid black;
+}
+
+#heading {
+  text-align: center;
+  margin: 2em;
+  color: rgb(255, 255, 255);
+  font-size: 1.2em;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  border-radius: 25px;
+  padding: 0.6em;
+  border: none;
+  outline: none;
+  color: white;
+  background-color: #171717;
+  box-shadow: inset 2px 5px 10px rgb(5, 5, 5);
+}
+
+.input-icon {
+  height: 1.3em;
+  width: 1.3em;
+  fill: white;
+}
+
+.input-field {
+  background: none;
+  border: none;
+  outline: none;
+  width: 100%;
+  color: #d3d3d3;
+}
+
+.form .btn {
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  margin-top: 2.5em;
+}
+
+.button1 {
+  padding: 0.5em;
+  padding-left: 1.1em;
+  padding-right: 1.1em;
+  border-radius: 5px;
+  margin-right: 0.5em;
+  border: none;
+  outline: none;
+  transition: .4s ease-in-out;
+  background-color: #252525;
+  color: white;
+}
+
+.button1:hover {
+  background-color: black;
+  color: white;
+}
+
+.button2 {
+  padding: 0.5em;
+  padding-left: 2.3em;
+  padding-right: 2.3em;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  transition: .4s ease-in-out;
+  background-color: #252525;
+  color: white;
+}
+
+.button2:hover {
+  background-color: black;
+  color: white;
+}
+
+.button3 {
+  margin-bottom: 3em;
+  padding: 0.5em;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  transition: .4s ease-in-out;
+  background-color: #252525;
+  color: white;
+}
+
+.button3:hover {
+  background-color: red;
+  color: white;
+}
